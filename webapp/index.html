@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#07111f">
+  <title>VordexFX PRO</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: var(--tg-theme-bg-color, #07111f);
+      --surface: color-mix(in srgb, var(--tg-theme-secondary-bg-color, #111d31) 86%, transparent);
+      --surface-strong: color-mix(in srgb, var(--tg-theme-secondary-bg-color, #15243b) 96%, transparent);
+      --text: var(--tg-theme-text-color, #f7f9fc);
+      --muted: var(--tg-theme-hint-color, #9eadc3);
+      --button: var(--tg-theme-button-color, #2aa8ff);
+      --button-text: var(--tg-theme-button-text-color, #ffffff);
+      --accent: #54e6b5;
+      --line: color-mix(in srgb, var(--text) 10%, transparent);
+      --danger: #ff6b7a;
+      font-family: Vazirmatn, IRANSans, Tahoma, sans-serif;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 88% -5%, color-mix(in srgb, var(--button) 24%, transparent), transparent 34%),
+        radial-gradient(circle at 5% 22%, color-mix(in srgb, var(--accent) 15%, transparent), transparent 26%),
+        var(--bg);
+    }
+    button { font: inherit; }
+    main { width: min(100%, 820px); margin: auto; padding: 18px 14px calc(92px + env(safe-area-inset-bottom)); }
+    .glass { border: 1px solid var(--line); background: var(--surface); backdrop-filter: blur(20px); box-shadow: 0 18px 50px rgba(0,0,0,.22); }
+    .hero { position: relative; overflow: hidden; padding: 22px; border-radius: 26px; }
+    .hero::after { content: ""; position: absolute; inset: auto -45px -70px auto; width: 180px; height: 180px; border-radius: 50%; background: color-mix(in srgb, var(--accent) 13%, transparent); filter: blur(3px); }
+    .brand { position: relative; z-index: 1; display: flex; align-items: center; gap: 13px; }
+    .logo { width: 54px; height: 54px; display: grid; place-items: center; border-radius: 18px; background: linear-gradient(145deg, var(--button), var(--accent)); color: #06111d; font-weight: 950; letter-spacing: -.5px; box-shadow: 0 12px 35px color-mix(in srgb, var(--button) 25%, transparent); }
+    .eyebrow { color: var(--accent); font-size: 11px; letter-spacing: 1.4px; font-weight: 800; }
+    h1 { margin: 3px 0 0; font-size: clamp(23px, 7vw, 34px); letter-spacing: -.7px; }
+    .subtitle { position: relative; z-index: 1; margin: 15px 0 0; color: var(--muted); font-size: 13px; line-height: 1.95; }
+    .status { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 7px; margin-top: 16px; }
+    .pill { padding: 7px 10px; border: 1px solid var(--line); border-radius: 999px; background: color-mix(in srgb, var(--surface-strong) 90%, transparent); font-size: 11px; color: var(--muted); }
+    .pill.live { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 34%, transparent); }
+    .section-head { display: flex; align-items: end; justify-content: space-between; margin: 22px 4px 11px; }
+    .section-head h2 { margin: 0; font-size: 16px; }
+    .section-head span { color: var(--muted); font-size: 11px; }
+    .quick { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+    .quick-btn { border: 0; border-radius: 20px; padding: 17px; text-align: right; cursor: pointer; color: #06111d; background: linear-gradient(135deg,var(--button),var(--accent)); box-shadow: 0 12px 32px color-mix(in srgb, var(--button) 18%, transparent); transition: transform .18s ease; }
+    .quick-btn:active, .card:active { transform: scale(.975); }
+    .quick-btn .icon { font-size: 26px; }
+    .quick-btn b { display: block; margin-top: 10px; font-size: 15px; }
+    .quick-btn small { display: block; margin-top: 4px; opacity: .72; font-size: 10px; }
+    .grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+    .card { min-height: 126px; border: 1px solid var(--line); border-radius: 21px; padding: 16px; color: var(--text); text-align: right; cursor: pointer; background: var(--surface); backdrop-filter: blur(18px); box-shadow: 0 12px 36px rgba(0,0,0,.16); transition: transform .18s ease, border-color .18s ease; }
+    .card:active { border-color: color-mix(in srgb, var(--accent) 40%, transparent); }
+    .card .icon { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 13px; background: color-mix(in srgb, var(--button) 14%, transparent); font-size: 21px; }
+    .card h3 { margin: 12px 0 5px; font-size: 14px; }
+    .card p { margin: 0; color: var(--muted); font-size: 10.5px; line-height: 1.7; }
+    .full { grid-column: 1 / -1; min-height: auto; display: flex; align-items: center; gap: 13px; }
+    .full .copy { flex: 1; }
+    .full h3 { margin-top: 0; }
+    .dock { position: fixed; z-index: 10; inset: auto 12px calc(12px + env(safe-area-inset-bottom)); display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; width: min(calc(100% - 24px), 790px); margin: auto; padding: 8px; border: 1px solid var(--line); border-radius: 22px; background: color-mix(in srgb, var(--surface-strong) 92%, transparent); backdrop-filter: blur(25px); box-shadow: 0 16px 48px rgba(0,0,0,.34); }
+    .dock button { border: 0; padding: 10px 6px; border-radius: 15px; color: var(--muted); background: transparent; cursor: pointer; font-size: 11px; }
+    .dock button.primary { color: var(--button-text); background: var(--button); font-weight: 800; }
+    .dock i { display: block; font-style: normal; font-size: 18px; margin-bottom: 3px; }
+    .disabled { opacity: .46; pointer-events: none; }
+    @media (min-width: 650px) { .grid { grid-template-columns: repeat(3,minmax(0,1fr)); } .full { grid-column: span 3; } }
+    @media (max-width: 370px) { .quick, .grid { grid-template-columns: 1fr; } .full { grid-column: auto; } }
+  </style>
+</head>
+<body data-bot-username="">
+  <main>
+    <section class="hero glass">
+      <div class="brand">
+        <div class="logo">VX</div>
+        <div><div class="eyebrow">TRADING COMMAND CENTER</div><h1>VordexFX PRO</h1></div>
+      </div>
+      <p class="subtitle">بدون منوهای پیچیده؛ سیگنال، قیمت، خبر مهم، ریسک و حساب مستقیماً در دسترس شماست.</p>
+      <div class="status"><span class="pill live">● اتصال به ربات</span><span class="pill">بازار و ابزارها</span><span class="pill">رابط فارسی</span></div>
+    </section>
+
+    <div class="section-head"><h2>⚡ شروع سریع</h2><span>چه کاری داری؟</span></div>
+    <section class="quick">
+      <button class="quick-btn" data-start="web_signals"><span class="icon">📡</span><b>سیگنال‌های من</b><small>مشاهده وضعیت و نتیجه</small></button>
+      <button class="quick-btn" data-start="web_prices"><span class="icon">💹</span><b>قیمت بازار</b><small>فارکس، کریپتو، نفت و سهام</small></button>
+      <button class="quick-btn" data-start="web_news"><span class="icon">🗓</span><b>خبرهای مهم امروز</b><small>تقویم اقتصادی با زمان محلی</small></button>
+      <button class="quick-btn" data-start="web_calc"><span class="icon">🧮</span><b>محاسبه ریسک</b><small>حجم معامله و حد ضرر</small></button>
+    </section>
+
+    <div class="section-head"><h2>سایر خدمات</h2><span>دسترسی مستقیم</span></div>
+    <section class="grid" aria-label="خدمات VordexFX">
+      <button class="card" data-start="web_edu"><span class="icon">🎓</span><h3>آموزش</h3><p>دوره‌ها و محتوای آموزشی.</p></button>
+      <button class="card" data-start="web_vip"><span class="icon">💎</span><h3>اشتراک VIP</h3><p>خرید، تمدید و وضعیت اشتراک.</p></button>
+      <button class="card" data-start="web_account"><span class="icon">👤</span><h3>حساب من</h3><p>امتیازها، خریدها و فعالیت‌ها.</p></button>
+      <button class="card" data-start="web_rewards"><span class="icon">✨</span><h3>امکانات بیشتر</h3><p>جوایز، مسابقه، مأموریت و رتبه.</p></button>
+      <button class="card full" data-start="web_support"><span class="icon">🎫</span><div class="copy"><h3>پشتیبانی</h3><p>ثبت تیکت و پیگیری پاسخ.</p></div><span>‹</span></button>
+    </section>
+  </main>
+
+  <nav class="dock" aria-label="ناوبری سریع">
+    <button data-start="web_account"><i>👤</i>حساب من</button>
+    <button class="primary" id="openBot"><i>⚡</i>مرکز فرمان</button>
+    <button data-start="web_support"><i>🎫</i>پشتیبانی</button>
+  </nav>
+
+  <script>
+    const tg = window.Telegram?.WebApp;
+    if (tg) { tg.ready(); tg.expand(); tg.setHeaderColor?.('secondary_bg_color'); }
+    const params = new URLSearchParams(location.search);
+    const username = (params.get('bot') || document.body.dataset.botUsername || '').replace(/^@/, '');
+    const controls = [...document.querySelectorAll('[data-start]'), document.getElementById('openBot')];
+    if (!username) controls.forEach(el => el?.classList.add('disabled'));
+    function openBot(start = '') {
+      if (!username) return;
+      const suffix = start ? `?start=${encodeURIComponent(start)}` : '';
+      const url = `https://t.me/${username}${suffix}`;
+      if (tg?.openTelegramLink) tg.openTelegramLink(url); else location.href = url;
+    }
+    document.querySelectorAll('[data-start]').forEach(el => el.addEventListener('click', () => openBot(el.dataset.start)));
+    document.getElementById('openBot').addEventListener('click', () => openBot());
+  </script>
+</body>
+</html>
